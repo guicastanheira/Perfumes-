@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Áurea Perfumaria</title>
+<meta name="description" content="Perfumes importados e nacionais, florais, amadeirados, cítricos e orientais. Monte seu pedido e finalize pelo WhatsApp, com retirada ou entrega.">
+<meta name="theme-color" content="#f3eef6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Áurea Perfumaria</div>
+  <button class="btn-carrinho" id="abrir" aria-label="Abrir carrinho">Carrinho <b id="cont">0</b></button>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Perfumes que ficam na memória de quem passa.</h1>
+    <p>Fragrâncias importadas e nacionais, escolhidas uma a uma. Monte seu pedido aqui e finalize pelo WhatsApp, com retirada ou entrega.</p>
+    <a class="cta" href="#catalogo">Ver perfumes</a>
+  </div>
+  <div class="hero-arte" id="heroArte"></div>
+</section>
+
+<div class="faixa"><span>Retirada sem custo</span><span>Frete grátis acima de R$ 300</span><span>Pagamento por Pix ou cartão</span></div>
+
+<div class="filtros" id="catalogo">
+  <h2>Catálogo</h2>
+  <nav id="filtros" aria-label="Filtrar por família olfativa" style="display:flex;flex-wrap:wrap;gap:8px"></nav>
+</div>
+<main class="grade" id="grade"></main>
+
+<footer class="rodape">Áurea Perfumaria · Atendimento pelo WhatsApp · Os valores finais são confirmados na conversa.</footer>
+
+<div class="veu" id="veu"></div>
+<aside id="gaveta" aria-label="Carrinho" aria-hidden="true">
+  <div class="topo"><h2>Seu pedido</h2><button class="fechar" id="fechar" aria-label="Fechar carrinho">×</button></div>
+  <div class="corpo">
+    <div id="itens"></div>
+    <div id="form" class="oculto">
+      <fieldset class="bloco"><legend>Como quer receber?</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="tipo" value="retirada" checked>Retirar na loja</label>
+          <label><input type="radio" name="tipo" value="entrega">Entrega</label>
+        </div>
+      </fieldset>
+      <div class="bloco oculto" id="blocoEntrega">
+        <label for="regiao">Região da entrega</label>
+        <select id="regiao"></select>
+        <label for="endereco" style="margin-top:12px">Endereço completo</label>
+        <textarea id="endereco" placeholder="Rua, número, bairro e complemento"></textarea>
+      </div>
+      <div class="bloco"><label for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name"></div>
+      <div class="bloco"><label for="pgto">Forma de pagamento</label>
+        <select id="pgto"><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro (na retirada)</option></select>
+      </div>
+    </div>
+  </div>
+  <div class="total">
+    <div class="linha"><span>Subtotal</span><span id="sub">R$ 0,00</span></div>
+    <div class="linha"><span>Entrega</span><span id="frete">—</span></div>
+    <div class="linha t"><span>Total</span><span id="tot">R$ 0,00</span></div>
+    <div class="msg" id="aviso" role="alert"></div>
+    <button class="zap" id="enviar" disabled>Enviar pedido pelo WhatsApp</button>
+  </div>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
