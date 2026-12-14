@@ -59,6 +59,8 @@ fieldset{border:0;padding:0}
 input[type=text],select,textarea{width:100%;padding:10px;border:1px solid var(--tinta);background:#fff;border-radius:2px}
 textarea{resize:vertical;min-height:64px}
 .oculto{display:none}
+.opcoes.duas{display:grid;grid-template-columns:1fr 1fr}
+.msgcep{font-size:.9rem;color:var(--suave);margin:6px 0 12px;min-height:1.3em}
 .total{padding:16px 22px;border-top:1px solid var(--linha);background:#fff}
 .linha{display:flex;justify-content:space-between;margin-bottom:4px}
 .linha.t{font-size:1.3rem;font-weight:600;margin:8px 0 12px}
