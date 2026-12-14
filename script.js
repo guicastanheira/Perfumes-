@@ -1,10 +1,12 @@
 /* ===== CONFIGURAÇÕES: edite aqui ===== */
-const NUMERO = "5551992979051";   // DDI + DDD + número do WhatsApp da loja
+const NUMERO = "5551989324566";   // DDI + DDD + número do WhatsApp da loja
 const LOJA = "Áurea Perfumaria";
 const FRETE_GRATIS = 300;         // frete grátis a partir deste subtotal
-const REGIOES = {                 // taxa por região (null = a combinar)
-  "Centro": 8, "Zona Norte": 12, "Zona Sul": 12, "Outra região": null
-};
+const FAIXAS_CEP = [             // taxa por faixa de CEP (null = a combinar)
+  // Faixas mais específicas vão ANTES da faixa geral. Exemplo (tire as barras para usar):
+  // {nome:"Centro Histórico", de:"90010-000", ate:"90035-999", taxa:8},
+  {nome:"Porto Alegre", de:"90000-000", ate:"91999-999", taxa:12}
+];                                // CEP fora de todas as faixas = taxa a combinar
 const PERFUMES = [
   {id:1,nome:"Rosa Noturna",fam:"Floral",notas:"Rosa, peônia, almíscar",ml:50,preco:189.9,cor:"#c2557a"},
   {id:2,nome:"Jardim de Jasmim",fam:"Floral",notas:"Jasmim, flor de laranjeira, baunilha",ml:100,preco:259.9,cor:"#e3b8c9"},
@@ -60,12 +62,54 @@ $("#abrir").onclick = ()=>abrir(true);
 $("#fechar").onclick = $("#veu").onclick = ()=>abrir(false);
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") abrir(false); });
 
-$("#regiao").innerHTML = Object.entries(REGIOES).map(([r,v])=>`<option value="${r}">${r} ${v===null?"(taxa a combinar)":"— "+brl(v)}</option>`).join("");
 const tipo = () => document.querySelector('input[name=tipo]:checked').value;
 document.querySelectorAll("input[name=tipo]").forEach(r=>r.onchange=()=>{
   $("#blocoEntrega").classList.toggle("oculto",tipo()!=="entrega"); atualizar();
 });
-$("#regiao").onchange = atualizar;
+
+let cepAtual = null;
+const num = c => c.replace(/\D/g,"");
+const faixaDoCep = d => FAIXAS_CEP.find(f => +d >= +num(f.de) && +d <= +num(f.ate));
+$("#cep").addEventListener("input", async e => {
+  const d = num(e.target.value).slice(0,8);
+  e.target.value = d.length>5 ? d.slice(0,5)+"-"+d.slice(5) : d;
+  cepAtual = null; $("#msgCep").textContent = "";
+  if(d.length<8){ atualizar(); return; }
+  const f = faixaDoCep(d);
+  cepAtual = {cep:e.target.value, taxa:f?f.taxa:null, nome:f?f.nome:""};
+  $("#msgCep").textContent = f ? `Região de entrega: ${f.nome}` : "Esse CEP está fora das faixas fixas. A taxa será combinada na conversa.";
+  atualizar();
+  try{
+    const j = await (await fetch(`https://viacep.com.br/ws/${d}/json/`)).json();
+    if(num($("#cep").value)!==d) return;
+    if(j.erro){ cepAtual=null; $("#msgCep").textContent="CEP não encontrado. Confira os números."; atualizar(); return; }
+    const end = $("#endereco");
+    if(!end.value.trim()) end.value = `${j.logradouro}, ${j.bairro}, ${j.localidade}/${j.uf}. Número e complemento: `;
+    $("#msgCep").textContent += ". Complete o número e o complemento no endereço.";
+  }catch(err){ $("#msgCep").textContent += ". Não consegui buscar o endereço, digite-o abaixo."; }
+});
+
+const pgto = () => document.querySelector('input[name=pgto]:checked').value;
+const precisaTroco = () => document.querySelector('input[name=troco]:checked').value==="sim";
+function lerValor(t){
+  t = t.replace(/[^\d.,]/g,"");
+  if(t.includes(",")) t = t.replace(/\./g,"").replace(",",".");
+  const n = parseFloat(t); return isNaN(n)?0:n;
+}
+function atualizarTroco(c){
+  const din = pgto()==="Dinheiro", sim = din && precisaTroco();
+  $("#blocoTroco").classList.toggle("oculto",!din);
+  $("#blocoValor").classList.toggle("oculto",!sim);
+  let m = "";
+  if(sim){
+    const v = lerValor($("#valorTroco").value);
+    if(v>0 && v<c.total) m = `O valor precisa ser maior ou igual ao total (${brl(c.total)}).`;
+    else if(v>0) m = `Troco a receber: ${brl(v-c.total)}` + (c.txt==="A combinar" ? " (sem a taxa de entrega, que será combinada)" : "");
+  }
+  $("#msgTroco").textContent = m;
+}
+document.querySelectorAll("input[name=pgto],input[name=troco]").forEach(r=>r.onchange=atualizar);
+$("#valorTroco").addEventListener("input",atualizar);
 
 $("#itens").onclick = e => {
   const id = e.target.dataset.id, d = e.target.dataset.d; if(!id) return;
@@ -77,10 +121,10 @@ function calcular(){
   const sub = linhas.reduce((s,l)=>s+l.p.preco*l.q,0);
   let frete = 0, txt = "Retirada grátis";
   if(tipo()==="entrega"){
-    const taxa = REGIOES[$("#regiao").value];
-    if(sub>=FRETE_GRATIS){frete=0;txt="Grátis";}
-    else if(taxa===null){frete=0;txt="A combinar";}
-    else {frete=taxa;txt=brl(taxa);}
+    if(!cepAtual){txt="Informe o CEP";}
+    else if(sub>=FRETE_GRATIS){txt="Grátis";}
+    else if(cepAtual.taxa===null){txt="A combinar";}
+    else {frete=cepAtual.taxa;txt=brl(frete);}
   }
   return {linhas,sub,frete,txt,total:sub+frete};
 }
@@ -96,6 +140,7 @@ function atualizar(){
   $("#form").classList.toggle("oculto",!c.linhas.length);
   $("#sub").textContent = brl(c.sub); $("#frete").textContent = c.linhas.length?c.txt:"—"; $("#tot").textContent = brl(c.total);
   $("#enviar").disabled = !c.linhas.length;
+  atualizarTroco(c);
   const falta = FRETE_GRATIS-c.sub;
   $("#aviso").textContent = (tipo()==="entrega" && c.linhas.length && falta>0) ? `Faltam ${brl(falta)} para o frete grátis.` : "";
 }
@@ -103,12 +148,22 @@ function atualizar(){
 $("#enviar").onclick = () => {
   const c = calcular(), nome = $("#nome").value.trim(), end = $("#endereco").value.trim();
   if(!nome){ $("#aviso").textContent="Informe seu nome para enviar o pedido."; $("#nome").focus(); return; }
+  if(tipo()==="entrega" && !cepAtual){ $("#aviso").textContent="Informe um CEP válido para a entrega."; $("#cep").focus(); return; }
   if(tipo()==="entrega" && !end){ $("#aviso").textContent="Informe o endereço para a entrega."; $("#endereco").focus(); return; }
+  let textoPgto = pgto();
+  if(pgto()==="Dinheiro"){
+    if(precisaTroco()){
+      const v = lerValor($("#valorTroco").value);
+      if(v<=0){ $("#aviso").textContent="Informe para quanto você precisa de troco."; $("#valorTroco").focus(); return; }
+      if(v<c.total){ $("#aviso").textContent=`O valor do troco precisa ser maior ou igual ao total (${brl(c.total)}).`; $("#valorTroco").focus(); return; }
+      textoPgto = v>c.total ? `Dinheiro — troco para ${brl(v)} (troco de ${brl(v-c.total)})` : "Dinheiro — valor exato, sem troco";
+    } else textoPgto = "Dinheiro — não precisa de troco";
+  }
   let t = `Olá, ${LOJA}! Quero fazer um pedido:\n\n`;
   c.linhas.forEach(({p,q})=>t+=`• ${q}x ${p.nome} (${p.ml} ml) — ${brl(p.preco*q)}\n`);
   t += `\nSubtotal: ${brl(c.sub)}\n`;
-  t += tipo()==="entrega" ? `Entrega (${$("#regiao").value}): ${c.txt}\nEndereço: ${end}\n` : `Retirada na loja\n`;
-  t += `*Total: ${brl(c.total)}*\nPagamento: ${$("#pgto").value}\nNome: ${nome}`;
+  t += tipo()==="entrega" ? `Entrega (CEP ${cepAtual.cep}${cepAtual.nome?" – "+cepAtual.nome:""}): ${c.txt}\nEndereço: ${end}\n` : `Retirada na loja\n`;
+  t += `*Total: ${brl(c.total)}*\nPagamento: ${textoPgto}\nNome: ${nome}`;
   window.open(`https://wa.me/${NUMERO}?text=${encodeURIComponent(t)}`,"_blank");
 };
 
