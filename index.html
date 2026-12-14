@@ -27,7 +27,7 @@
   <div class="hero-arte" id="heroArte"></div>
 </section>
 
-<div class="faixa"><span>Retirada sem custo</span><span>Frete grátis acima de R$ 300</span><span>Pagamento por Pix ou cartão</span></div>
+<div class="faixa"><span>Retirada sem custo</span><span>Frete grátis acima de R$ 300</span><span>Pix, cartão ou dinheiro</span></div>
 
 <div class="filtros" id="catalogo">
   <h2>Catálogo</h2>
@@ -50,14 +50,33 @@
         </div>
       </fieldset>
       <div class="bloco oculto" id="blocoEntrega">
-        <label for="regiao">Região da entrega</label>
-        <select id="regiao"></select>
+        <label for="cep">CEP da entrega</label>
+        <input type="text" id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code">
+        <p class="msgcep" id="msgCep" role="status"></p>
         <label for="endereco" style="margin-top:12px">Endereço completo</label>
         <textarea id="endereco" placeholder="Rua, número, bairro e complemento"></textarea>
       </div>
       <div class="bloco"><label for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name"></div>
-      <div class="bloco"><label for="pgto">Forma de pagamento</label>
-        <select id="pgto"><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro (na retirada)</option></select>
+      <fieldset class="bloco"><legend>Forma de pagamento</legend>
+        <div class="opcoes duas">
+          <label><input type="radio" name="pgto" value="Pix" checked>Pix</label>
+          <label><input type="radio" name="pgto" value="Cartão de crédito">Cartão de crédito</label>
+          <label><input type="radio" name="pgto" value="Cartão de débito">Cartão de débito</label>
+          <label><input type="radio" name="pgto" value="Dinheiro">Dinheiro</label>
+        </div>
+      </fieldset>
+      <div class="bloco oculto" id="blocoTroco">
+        <fieldset><legend>Precisa de troco?</legend>
+          <div class="opcoes">
+            <label><input type="radio" name="troco" value="nao" checked>Não preciso</label>
+            <label><input type="radio" name="troco" value="sim">Preciso de troco</label>
+          </div>
+        </fieldset>
+        <div class="bloco oculto" id="blocoValor">
+          <label for="valorTroco">Troco para quanto?</label>
+          <input type="text" id="valorTroco" inputmode="decimal" placeholder="Ex.: 100">
+          <p class="msgcep" id="msgTroco" role="status"></p>
+        </div>
       </div>
     </div>
   </div>
