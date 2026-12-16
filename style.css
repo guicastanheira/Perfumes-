@@ -151,10 +151,10 @@ header{
   transition:border-color .2s,transform .2s;
 }
 .card:hover{border-color:var(--ouro);transform:translateY(-3px)}
-.card .foto{display:grid;place-items:center;height:210px;padding:22px 0 10px}
+.card .foto{display:grid;place-items:center;flex:none;height:210px;padding:22px 0 10px;overflow:hidden}
 .card .foto svg{height:100%}
 .card .foto.com-foto{padding:24px 0 14px}   /* foto no mesmo tamanho dos frascos desenhados */
-.card .foto img{width:100%;height:100%;object-fit:contain}
+.card .foto img{width:auto;max-width:100%;height:172px;object-fit:contain}   /* 210 - margens do quadro */
 .card .info{display:flex;flex-direction:column;gap:4px;flex:1;padding:16px 18px 18px}
 .card h3{font:700 1.25rem var(--serif)}
 .fam{color:var(--ouro);font-weight:500;font-size:.9rem;letter-spacing:.03em}
@@ -211,7 +211,7 @@ dialog::backdrop{background:rgba(3,8,20,.72)}
 .dfoto{display:grid;place-items:center;min-height:230px;padding:28px}
 .dfoto svg{height:210px}
 .dfoto.com-foto{padding:24px}
-.dfoto img{width:100%;max-height:230px;object-fit:contain}
+.dfoto img{width:auto;max-width:100%;height:230px;object-fit:contain}
 .dinfo{display:flex;flex-direction:column;gap:6px;padding:28px 24px}
 .dinfo h3{font:700 1.6rem var(--serif)}
 .dinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}
