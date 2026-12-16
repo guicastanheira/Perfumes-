@@ -1,5 +1,5 @@
 /* ===== CONFIGURAÇÕES: edite aqui ===== */
-const NUMERO = "5551992979051";   // DDI + DDD + número do WhatsApp da loja
+const NUMERO = "5551989324566";   // DDI + DDD + número do WhatsApp da loja
 const LOJA = "Áurea Perfumaria";
 const FRETE_GRATIS = 300;         // frete grátis a partir deste subtotal
 const FAIXAS_CEP = [             // taxa por faixa de CEP (null = a combinar)
@@ -8,14 +8,14 @@ const FAIXAS_CEP = [             // taxa por faixa de CEP (null = a combinar)
   {nome:"Porto Alegre", de:"90000-000", ate:"91999-999", taxa:12}
 ];                                // CEP fora de todas as faixas = taxa a combinar
 const PERFUMES = [
-  {id:1,nome:"Rosa Noturna",fam:"Floral",notas:"Rosa, peônia, almíscar",ml:50,preco:189.9,cor:"#c2557a"},
-  {id:2,nome:"Jardim de Jasmim",fam:"Floral",notas:"Jasmim, flor de laranjeira, baunilha",ml:100,preco:259.9,cor:"#e3b8c9"},
-  {id:3,nome:"Cedro & Brasa",fam:"Amadeirado",notas:"Cedro, vetiver, couro",ml:100,preco:329.9,cor:"#8a5a34"},
-  {id:4,nome:"Floresta Úmida",fam:"Amadeirado",notas:"Patchouli, musgo, sândalo",ml:50,preco:219.9,cor:"#4f7a5a"},
-  {id:5,nome:"Limão Siciliano",fam:"Cítrico",notas:"Limão, bergamota, gengibre",ml:100,preco:174.9,cor:"#d9c243"},
-  {id:6,nome:"Brisa do Mar",fam:"Cítrico",notas:"Toranja, sal marinho, alecrim",ml:100,preco:199.9,cor:"#5fa6c4"},
-  {id:7,nome:"Âmbar Real",fam:"Oriental",notas:"Âmbar, incenso, especiarias",ml:50,preco:349.9,cor:"#b5651d"},
-  {id:8,nome:"Noite de Oud",fam:"Oriental",notas:"Oud, rosa turca, açafrão",ml:50,preco:429.9,cor:"#5b2a4e"}
+  {id:1,nome:"Rosa Noturna",fam:"Floral",notas:"Rosa, peônia, almíscar",ml:50,preco:189.9,cor:"#c2557a",desc:"Floral envolvente para a noite, com rosa aveludada e fundo suave.",topo:"Pimenta rosa, bergamota",coracao:"Rosa, peônia",fundo:"Almíscar, âmbar claro"},
+  {id:2,nome:"Jardim de Jasmim",fam:"Floral",notas:"Jasmim, flor de laranjeira, baunilha",ml:100,preco:259.9,cor:"#e3b8c9",desc:"Um buquê branco e cremoso, delicado e elegante para o dia a dia.",topo:"Pera, mandarina",coracao:"Jasmim, flor de laranjeira",fundo:"Baunilha, sândalo"},
+  {id:3,nome:"Cedro & Brasa",fam:"Amadeirado",notas:"Cedro, vetiver, couro",ml:100,preco:329.9,cor:"#8a5a34",desc:"Amadeirado seco e marcante, com toque defumado de couro.",topo:"Cardamomo, pimenta-preta",coracao:"Cedro, vetiver",fundo:"Couro, fava-tonka"},
+  {id:4,nome:"Floresta Úmida",fam:"Amadeirado",notas:"Patchouli, musgo, sândalo",ml:50,preco:219.9,cor:"#4f7a5a",desc:"Fresco e terroso, lembra uma caminhada na mata depois da chuva.",topo:"Folhas verdes, lima",coracao:"Patchouli, musgo",fundo:"Sândalo, terra úmida"},
+  {id:5,nome:"Limão Siciliano",fam:"Cítrico",notas:"Limão, bergamota, gengibre",ml:100,preco:174.9,cor:"#d9c243",desc:"Cítrico vibrante e leve, ótimo para o calor e para o trabalho.",topo:"Limão siciliano, bergamota",coracao:"Gengibre, erva-doce",fundo:"Cedro branco, almíscar"},
+  {id:6,nome:"Brisa do Mar",fam:"Cítrico",notas:"Toranja, sal marinho, alecrim",ml:100,preco:199.9,cor:"#5fa6c4",desc:"Aquático e salgado, com frescor de manhã na praia.",topo:"Toranja, sal marinho",coracao:"Alecrim, sálvia",fundo:"Madeira flutuante, âmbar"},
+  {id:7,nome:"Âmbar Real",fam:"Oriental",notas:"Âmbar, incenso, especiarias",ml:50,preco:349.9,cor:"#b5651d",desc:"Oriental quente e intenso, com especiarias e incenso.",topo:"Canela, cardamomo",coracao:"Incenso, âmbar",fundo:"Resina, baunilha"},
+  {id:8,nome:"Noite de Oud",fam:"Oriental",notas:"Oud, rosa turca, açafrão",ml:50,preco:429.9,cor:"#5b2a4e",desc:"Sofisticado e profundo, com oud e rosa sobre um fundo adocicado.",topo:"Açafrão, cardamomo",coracao:"Oud, rosa turca",fundo:"Patchouli, âmbar"}
 ];
 /* ===== FIM DAS CONFIGURAÇÕES ===== */
 
@@ -32,22 +32,33 @@ function frasco(cor,k){
 }
 $("#heroArte").innerHTML = frasco("#b4476b","h");
 
+function lista(){
+  const q = $("#busca").value.trim().toLowerCase(), o = $("#ordem").value;
+  const l = PERFUMES.filter(p => (filtro==="Todos"||p.fam===filtro) && (!q || (p.nome+" "+p.notas+" "+p.fam).toLowerCase().includes(q)));
+  if(o==="menor") l.sort((a,b)=>a.preco-b.preco);
+  if(o==="maior") l.sort((a,b)=>b.preco-a.preco);
+  if(o==="nome") l.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+  return l;
+}
 function mostrarCatalogo(){
   const fams = ["Todos",...new Set(PERFUMES.map(p=>p.fam))];
   $("#filtros").innerHTML = fams.map(f=>`<button aria-pressed="${f===filtro}" data-f="${f}">${f}</button>`).join("");
-  $("#grade").innerHTML = PERFUMES.filter(p=>filtro==="Todos"||p.fam===filtro).map(p=>`
+  $("#grade").innerHTML = lista().map(p=>`
     <article class="card">
       <div class="foto" style="background:${p.cor}1f">${frasco(p.cor,p.id)}</div>
       <div class="info">
         <span class="fam">${p.fam}</span><h3>${p.nome}</h3>
         <p class="notas">${p.notas}</p>
         <div class="preco"><strong>${brl(p.preco)}</strong><span>${p.ml} ml</span></div>
+        <button class="ver" data-ver="${p.id}">Ver detalhes</button>
         <button class="add" data-id="${p.id}">Adicionar ao carrinho</button>
       </div>
     </article>`).join("");
+  if(!$("#grade").children.length) $("#grade").innerHTML = '<p class="vazio">Nenhum perfume encontrado. Tente outra busca.</p>';
 }
 $("#filtros").onclick = e => { const f=e.target.dataset.f; if(f){filtro=f;mostrarCatalogo();} };
 $("#grade").onclick = e => {
+  if(e.target.dataset.ver){ abrirDetalhe(+e.target.dataset.ver); return; }
   const id = e.target.dataset.id; if(!id) return;
   carrinho[id] = (carrinho[id]||0)+1; atualizar();
   e.target.textContent = "Adicionado ✓"; setTimeout(()=>e.target.textContent="Adicionar ao carrinho",1100);
@@ -130,6 +141,7 @@ function calcular(){
 }
 
 function atualizar(){
+  salvar();
   const c = calcular(), n = c.linhas.reduce((s,l)=>s+l.q,0);
   $("#cont").textContent = n;
   $("#itens").innerHTML = c.linhas.length ? c.linhas.map(({p,q})=>`
@@ -167,4 +179,32 @@ $("#enviar").onclick = () => {
   window.open(`https://wa.me/${NUMERO}?text=${encodeURIComponent(t)}`,"_blank");
 };
 
-mostrarCatalogo(); atualizar();
+function abrirDetalhe(id){
+  const p = PERFUMES.find(x=>x.id===id), d = $("#detalhe");
+  $("#detalheCorpo").innerHTML = `<div class="dfoto" style="background:${p.cor}1f">${frasco(p.cor,"d"+p.id)}</div>
+    <div class="dinfo"><span class="fam">${p.fam}</span><h3>${p.nome}</h3><p>${p.desc}</p>
+    <dl><dt>Topo</dt><dd>${p.topo}</dd><dt>Coração</dt><dd>${p.coracao}</dd><dt>Fundo</dt><dd>${p.fundo}</dd></dl>
+    <div class="preco"><strong>${brl(p.preco)}</strong><span>${p.ml} ml</span></div>
+    <button class="add" data-add="${p.id}">Adicionar ao carrinho</button></div>`;
+  d.showModal ? d.showModal() : d.setAttribute("open","");
+}
+const fecharDetalhe = () => { const d=$("#detalhe"); d.close ? d.close() : d.removeAttribute("open"); };
+$("#detalhe").addEventListener("click", e => { if(e.target===e.currentTarget || e.target.id==="dFechar") fecharDetalhe(); });
+$("#detalheCorpo").addEventListener("click", e => {
+  const id = e.target.dataset.add; if(!id) return;
+  carrinho[id] = (carrinho[id]||0)+1; atualizar(); fecharDetalhe();
+});
+$("#busca").addEventListener("input", mostrarCatalogo);
+$("#ordem").addEventListener("change", mostrarCatalogo);
+
+function salvar(){ try{ localStorage.setItem("carrinhoPerfumes",JSON.stringify(carrinho)); }catch(e){} }
+function carregar(){
+  try{
+    const c = JSON.parse(localStorage.getItem("carrinhoPerfumes")||"{}");
+    for(const id in c) if(PERFUMES.some(p=>p.id==id) && c[id]>0) carrinho[id] = c[id];
+  }catch(e){}
+}
+document.querySelectorAll("[data-frete]").forEach(el=>el.textContent = brl(FRETE_GRATIS));
+$("#zapFlut").href = `https://wa.me/${NUMERO}?text=${encodeURIComponent("Olá! Vim pelo site e gostaria de tirar uma dúvida.")}`;
+
+carregar(); mostrarCatalogo(); atualizar();

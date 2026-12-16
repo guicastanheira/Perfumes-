@@ -32,10 +32,36 @@
 <div class="filtros" id="catalogo">
   <h2>Catálogo</h2>
   <nav id="filtros" aria-label="Filtrar por família olfativa" style="display:flex;flex-wrap:wrap;gap:8px"></nav>
+  <div class="busca">
+    <input type="search" id="busca" placeholder="Buscar por nome ou nota (ex.: rosa, cedro)" aria-label="Buscar perfume">
+    <select id="ordem" aria-label="Ordenar perfumes"><option value="">Ordenar</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome (A–Z)</option></select>
+  </div>
 </div>
 <main class="grade" id="grade"></main>
 
+<section class="info" id="como">
+  <h2>Como comprar</h2>
+  <div class="passos">
+    <div class="passo"><b>1</b><h3>Escolha</h3><p>Veja os detalhes de cada perfume e adicione ao carrinho.</p></div>
+    <div class="passo"><b>2</b><h3>Monte o pedido</h3><p>Escolha retirada ou entrega, informe o CEP e a forma de pagamento.</p></div>
+    <div class="passo"><b>3</b><h3>Envie pelo WhatsApp</h3><p>Seu pedido vai pronto para a loja, e o resto é combinado na conversa.</p></div>
+  </div>
+</section>
+
+<section class="info" id="duvidas">
+  <h2>Dúvidas frequentes</h2>
+  <details><summary>Como funciona o pagamento?</summary><p>Você escolhe Pix, cartão de crédito, cartão de débito ou dinheiro (com troco, se precisar). O pagamento é combinado na conversa do WhatsApp.</p></details>
+  <details><summary>Como é calculada a entrega?</summary><p>No carrinho, escolha Entrega e informe o CEP. O site mostra a taxa da sua região. Compras a partir de <span data-frete></span> têm frete grátis, e a retirada na loja não tem custo.</p></details>
+  <details><summary>O valor do pedido já é final?</summary><p>O total do site é uma prévia. A loja confirma valores e disponibilidade na conversa antes do pagamento.</p></details>
+</section>
+
 <footer class="rodape">Áurea Perfumaria · Atendimento pelo WhatsApp · Os valores finais são confirmados na conversa.</footer>
+
+<dialog id="detalhe" aria-label="Detalhes do perfume">
+  <button class="fechar dfechar" id="dFechar" aria-label="Fechar">×</button>
+  <div class="dcorpo" id="detalheCorpo"></div>
+</dialog>
+<a class="zapflut" id="zapFlut" target="_blank" rel="noopener">Falar no WhatsApp</a>
 
 <div class="veu" id="veu"></div>
 <aside id="gaveta" aria-label="Carrinho" aria-hidden="true">

@@ -69,3 +69,34 @@ textarea{resize:vertical;min-height:64px}
 .zap:disabled{background:#9aa;cursor:not-allowed}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}.hero-arte{max-width:300px;margin:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.busca{display:flex;gap:10px;width:100%;margin-top:10px}
+.busca input,.busca select{padding:10px;border:1px solid var(--tinta);background:#fff;border-radius:2px}
+.busca input{flex:1;min-width:0}
+.grade .vazio{grid-column:1/-1}
+.ver{margin-top:10px;background:none;border:1px solid var(--tinta);padding:9px;cursor:pointer;border-radius:2px}
+.ver+.add{margin-top:6px}
+.info{max-width:1200px;margin:0 auto;padding:0 5vw 56px}
+.info h2{font:500 2rem var(--serif);margin-bottom:18px}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.passo{background:var(--papel);border:1px solid var(--linha);padding:20px}
+.passo b{font:700 2rem var(--serif);color:var(--rosa)}
+.passo h3{font:700 1.15rem var(--serif);margin:4px 0}
+.passo p,details p{color:var(--suave)}
+details{background:var(--papel);border:1px solid var(--linha);padding:14px 18px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px}
+dialog{position:fixed;border:0;padding:0;width:min(720px,94vw);max-height:92vh;overflow:auto;background:var(--papel);color:var(--tinta)}
+dialog::backdrop{background:rgba(42,31,61,.55)}
+.dfechar{position:absolute;top:8px;right:14px;z-index:2}
+.dcorpo{display:grid;grid-template-columns:1fr 1.2fr}
+.dfoto{display:grid;place-items:center;padding:28px;min-height:230px}
+.dfoto svg{height:210px}
+.dinfo{padding:28px 24px;display:flex;flex-direction:column;gap:6px}
+.dinfo h3{font:700 1.6rem var(--serif)}
+.dinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}
+.dinfo dt{font-weight:600;color:var(--rosa)}
+.dinfo dd{margin:0}
+.zapflut{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;background:#1f8f4e;color:#fff;text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.rodape{padding-bottom:84px}
+@media(max-width:600px){.dcorpo{grid-template-columns:1fr}.busca{flex-direction:column}}
