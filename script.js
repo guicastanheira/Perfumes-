@@ -28,6 +28,7 @@ const FAIXAS_CEP = [             // taxa por faixa de CEP (null = a combinar)
 ];                                // CEP fora de todas as faixas = taxa a combinar
 // Perfumes do catálogo (id precisa ser único)
 const PERFUMES = [
+  {id:9,nome:"Jean Paul Gaultier Le Beau Narcisse",fam:"Oriental",notas:"Bergamota, almíscar empoado, fava-tonka",ml:125,preco:670,cor:"#2f5fa8",foto:"le-beau-narcisse.jpg",desc:"Eau de Parfum masculino de perfil âmbar, almiscarado e amadeirado, quente e sedutor. O frasco tem a silhueta de um torso com lenço dourado.",topo:"Bergamota",coracao:"Almíscar empoado",fundo:"Fava-tonka"},
   {id:1,nome:"Rosa Noturna",fam:"Floral",notas:"Rosa, peônia, almíscar",ml:50,preco:189.9,cor:"#9c3d54",desc:"Floral envolvente para a noite, com rosa aveludada e fundo suave.",topo:"Pimenta rosa, bergamota",coracao:"Rosa, peônia",fundo:"Almíscar, âmbar claro"},
   {id:2,nome:"Jardim de Jasmim",fam:"Floral",notas:"Jasmim, flor de laranjeira, baunilha",ml:100,preco:259.9,cor:"#d9c8a8",desc:"Um buquê branco e cremoso, delicado e elegante para o dia a dia.",topo:"Pera, mandarina",coracao:"Jasmim, flor de laranjeira",fundo:"Baunilha, sândalo"},
   {id:3,nome:"Cedro & Brasa",fam:"Amadeirado",notas:"Cedro, vetiver, couro",ml:100,preco:329.9,cor:"#8a5a34",desc:"Amadeirado seco e marcante, com toque defumado de couro.",topo:"Cardamomo, pimenta-preta",coracao:"Cedro, vetiver",fundo:"Couro, fava-tonka"},
@@ -87,10 +88,18 @@ function listarPerfumes(){
   return lista;
 }
 
+// Foto do perfume (se tiver) ou frasco desenhado
+function visualPerfume(p, classe, k){
+  if(p.foto){
+    return `<div class="${classe} com-foto"><img src="${p.foto}" alt="${p.nome}" loading="lazy"></div>`;
+  }
+  return `<div class="${classe}" style="background:${p.cor}33">${frasco(p.cor, k)}</div>`;
+}
+
 function htmlCard(p){
   return `
     <article class="card">
-      <div class="foto" style="background:${p.cor}33">${frasco(p.cor, p.id)}</div>
+      ${visualPerfume(p, "foto", p.id)}
       <div class="info">
         <span class="fam">${p.fam}</span>
         <h3>${p.nome}</h3>
@@ -138,7 +147,7 @@ function aoClicarNoCatalogo(e){
 function abrirDetalhe(id){
   const p = PERFUMES.find(x => x.id === id);
   $("#detalheCorpo").innerHTML = `
-    <div class="dfoto" style="background:${p.cor}33">${frasco(p.cor, "d" + p.id)}</div>
+    ${visualPerfume(p, "dfoto", "d" + p.id)}
     <div class="dinfo">
       <span class="fam">${p.fam}</span>
       <h3>${p.nome}</h3>
