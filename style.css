@@ -198,7 +198,8 @@ details p{margin-top:8px}
 
 /* 10. DETALHE DO PERFUME (JANELA) ---------------------------------------- */
 dialog{
-  position:fixed;width:min(720px,94vw);max-height:92vh;overflow:auto;padding:0;
+  position:fixed;inset:0;margin:auto;             /* centraliza na tela */
+  width:min(720px,94vw);height:fit-content;max-height:92vh;overflow:auto;padding:0;
   background:var(--superficie);color:var(--texto);border:1px solid var(--borda);
 }
 dialog::backdrop{background:rgba(3,8,20,.72)}
