@@ -17,7 +17,7 @@
 
 
 /* 1. CONFIGURAÇÕES --------------------------------------------------------- */
-const NUMERO = "5551992979051";   // DDI + DDD + número do WhatsApp da loja
+const NUMERO = "5551989324566";   // DDI + DDD + número do WhatsApp da loja
 const LOJA = "Áurea Perfumaria";
 const FRETE_GRATIS = 300;         // frete grátis a partir deste subtotal
 // Taxa de entrega por faixa de CEP
@@ -177,9 +177,13 @@ function aoClicarNoDetalhe(e){
 
 // Abrir e fechar a gaveta
 function abrirCarrinho(aberto){
-  $("#gaveta").classList.toggle("on", aberto);
+  const gaveta = $("#gaveta");
+  // Antes de esconder a gaveta, tira o foco de dentro dela
+  if(!aberto && gaveta.contains(document.activeElement)) $("#abrir").focus();
+
+  gaveta.classList.toggle("on", aberto);
   $("#veu").classList.toggle("on", aberto);
-  $("#gaveta").setAttribute("aria-hidden", !aberto);
+  gaveta.toggleAttribute("inert", !aberto);   // fechada: não recebe foco nem aparece para leitores de tela
   if(aberto) $("#fechar").focus();
 }
 
