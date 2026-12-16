@@ -1,102 +1,307 @@
-:root{--fundo:#efede8;--tinta:#1f2623;--rosa:#2e6b5e;--latao:#a97c3a;--papel:#fbfaf7;--suave:#67706b;--linha:#d9d6cd;
---serif:"Bodoni Moda",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+/* ==========================================================================
+   ÁUREA PERFUMARIA · style.css
+   Tema: azul-marinho com dourado
+
+   SUMÁRIO
+   1. Variáveis (cores e fontes)     8. Seções informativas (passos e dúvidas)
+   2. Base                           9. Rodapé
+   3. Utilitários                   10. Detalhe do perfume (janela)
+   4. Cabeçalho                     11. Carrinho (gaveta)
+   5. Página inicial (hero)         12. Formulário do pedido
+   6. Faixa de benefícios           13. Botões do WhatsApp
+   7. Catálogo                      14. Responsivo e acessibilidade
+   ========================================================================== */
+
+
+/* 1. VARIÁVEIS ------------------------------------------------------------ */
+:root{
+  color-scheme:dark;
+
+  /* azul-marinho */
+  --fundo:#0b1730;
+  --superficie:#11214a;
+  --campo:#0a1428;
+
+  /* dourado */
+  --ouro:#c9a24b;
+  --ouro-claro:#e6c77a;
+  --linha:rgba(201,162,75,.28);
+  --borda:rgba(201,162,75,.55);
+
+  /* textos */
+  --texto:#f3eedf;
+  --suave:#aab4cc;
+
+  /* WhatsApp */
+  --zap:#178a46;
+
+  /* fontes */
+  --serif:"Bodoni Moda",Georgia,serif;
+  --sans:"Jost",system-ui,sans-serif;
+}
+
+
+/* 2. BASE ----------------------------------------------------------------- */
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--fundo);color:var(--tinta);font:400 16px/1.55 var(--sans)}
+body{background:var(--fundo);color:var(--texto);font:400 16px/1.55 var(--sans)}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
-header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(239,237,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
-.logo{font:700 1.35rem var(--serif);letter-spacing:.02em}
-.btn-carrinho{display:flex;gap:10px;align-items:center;background:var(--tinta);color:#fff;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:500}
-.btn-carrinho b{background:var(--rosa);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.85rem;padding:0 6px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center;padding:7vw 5vw 5vw;max-width:1200px;margin:auto}
+fieldset{border:0;padding:0}
+summary{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--ouro-claro);outline-offset:2px}
+
+
+/* 3. UTILITÁRIOS ---------------------------------------------------------- */
+.oculto{display:none}
+.vazio{color:var(--suave);padding:20px 0}
+.fechar{background:none;border:0;font-size:1.8rem;cursor:pointer;line-height:1;color:var(--ouro-claro)}
+
+
+/* 4. CABEÇALHO ------------------------------------------------------------ */
+header{
+  position:sticky;top:0;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 5vw;
+  background:rgba(11,23,48,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--linha);
+}
+.logo{font:700 1.35rem var(--serif);letter-spacing:.04em;color:var(--ouro-claro)}
+.btn-carrinho{
+  display:flex;gap:10px;align-items:center;
+  background:var(--ouro);color:var(--fundo);
+  border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:600;
+}
+.btn-carrinho b{
+  background:var(--fundo);color:var(--ouro-claro);
+  border-radius:999px;min-width:24px;height:24px;padding:0 6px;
+  display:grid;place-items:center;font-size:.85rem;
+}
+
+
+/* 5. PÁGINA INICIAL (HERO) ------------------------------------------------ */
+.hero{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center;
+  max-width:1200px;margin:auto;padding:7vw 5vw 5vw;
+}
 .hero h1{font:500 clamp(2.4rem,6vw,4.6rem)/1.05 var(--serif);letter-spacing:-.01em}
 .hero p{margin:20px 0 28px;max-width:46ch;color:var(--suave);font-size:1.1rem}
-.cta{display:inline-block;background:var(--rosa);color:#fff;text-decoration:none;border-radius:999px;padding:13px 28px;font-weight:500}
+.cta{
+  display:inline-block;background:var(--ouro);color:var(--fundo);
+  text-decoration:none;border-radius:999px;padding:13px 28px;font-weight:600;
+}
+.cta:hover{background:var(--ouro-claro)}
 .hero-arte{position:relative;display:grid;place-items:center;aspect-ratio:1}
-.hero-arte::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e4e1d8 60%,#cfcbbf)}
-.hero-arte svg{position:relative;width:62%;filter:drop-shadow(0 24px 28px rgba(31,38,35,.25))}
-.faixa{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:center;padding:16px 5vw;background:var(--tinta);color:#e9dff0;font-size:.95rem}
-.filtros{display:flex;flex-wrap:wrap;gap:8px;max-width:1200px;margin:56px auto 24px;padding:0 5vw}
-.filtros h2{width:100%;font:500 2rem var(--serif);margin-bottom:8px}
-.filtros button{background:transparent;border:1px solid var(--tinta);border-radius:999px;padding:7px 18px;cursor:pointer}
-.filtros button[aria-pressed=true]{background:var(--tinta);color:#fff}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;max-width:1200px;margin:0 auto;padding:0 5vw 72px}
-.card{background:var(--papel);border:1px solid var(--linha);display:flex;flex-direction:column}
-.card .foto{display:grid;place-items:center;padding:22px 0 10px;height:210px}
-.card .foto svg{height:100%}
-.card .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card h3{font:700 1.25rem var(--serif)}
-.fam{color:var(--rosa);font-weight:500;font-size:.9rem}
-.notas{color:var(--suave);font-size:.92rem;flex:1}
-.preco{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
-.preco strong{font-size:1.25rem}
-.preco span{color:var(--suave);font-size:.9rem}
-.add{margin-top:10px;background:var(--tinta);color:#fff;border:0;padding:11px;cursor:pointer;font-weight:500;border-radius:2px}
-.add:hover{background:var(--rosa)}
-.rodape{text-align:center;padding:32px 5vw;border-top:1px solid var(--linha);color:var(--suave);font-size:.92rem}
-.veu{position:fixed;inset:0;background:rgba(31,38,35,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
-.veu.on{opacity:1;pointer-events:auto}
-aside{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--papel);z-index:40;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
-aside.on{transform:none}
-.topo{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--linha)}
-.topo h2{font:700 1.4rem var(--serif)}
-.fechar{background:none;border:0;font-size:1.8rem;cursor:pointer;line-height:1}
-.corpo{flex:1;overflow-y:auto;padding:18px 22px}
-.vazio{color:var(--suave);padding:20px 0}
-.item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha)}
-.item small{color:var(--suave);display:block}
-.qtd{display:flex;align-items:center;gap:8px;margin-top:6px}
-.qtd button{width:28px;height:28px;border:1px solid var(--tinta);background:none;border-radius:50%;cursor:pointer}
-.bloco{margin-top:20px}
-.bloco>label,.bloco legend{font-weight:600;display:block;margin-bottom:6px}
-fieldset{border:0;padding:0}
-.opcoes{display:flex;gap:10px}
-.opcoes label{flex:1;border:1px solid var(--tinta);padding:10px;text-align:center;cursor:pointer}
-.opcoes input{position:absolute;opacity:0}
-.opcoes label:has(input:checked){background:var(--tinta);color:#fff}
-.opcoes label:has(input:focus-visible){outline:3px solid var(--rosa);outline-offset:2px}
-input[type=text],select,textarea{width:100%;padding:10px;border:1px solid var(--tinta);background:#fff;border-radius:2px}
-textarea{resize:vertical;min-height:64px}
-.oculto{display:none}
-.opcoes.duas{display:grid;grid-template-columns:1fr 1fr}
-.msgcep{font-size:.9rem;color:var(--suave);margin:6px 0 12px;min-height:1.3em}
-.total{padding:16px 22px;border-top:1px solid var(--linha);background:#fff}
-.linha{display:flex;justify-content:space-between;margin-bottom:4px}
-.linha.t{font-size:1.3rem;font-weight:600;margin:8px 0 12px}
-.msg{color:var(--rosa);font-size:.9rem;min-height:1.3em;margin-bottom:6px}
-.zap{width:100%;background:#1f8f4e;color:#fff;border:0;padding:14px;font-weight:600;cursor:pointer;border-radius:2px}
-.zap:disabled{background:#9aa;cursor:not-allowed}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}.hero-arte{max-width:300px;margin:auto}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hero-arte::before{
+  content:"";position:absolute;inset:6%;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#24407f,#11214a 60%,#0b1730);
+  border:1px solid var(--borda);
+}
+.hero-arte svg{position:relative;width:62%;filter:drop-shadow(0 24px 28px rgba(0,0,0,.45))}
 
-.busca{display:flex;gap:10px;width:100%;margin-top:10px}
-.busca input,.busca select{padding:10px;border:1px solid var(--tinta);background:#fff;border-radius:2px}
-.busca input{flex:1;min-width:0}
+
+/* 6. FAIXA DE BENEFÍCIOS -------------------------------------------------- */
+.faixa{
+  display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:center;
+  padding:16px 5vw;font-size:.95rem;
+  background:var(--superficie);color:var(--ouro-claro);
+  border-block:1px solid var(--linha);
+}
+
+
+/* 7. CATÁLOGO ------------------------------------------------------------- */
+
+/* 7.1 Título, filtros e busca (tamanhos se adaptam à largura da tela) */
+.filtros{display:grid;gap:14px;max-width:1200px;margin:56px auto 24px;padding:0 5vw}
+.filtros h2{font:500 2rem var(--serif);color:var(--ouro-claro)}
+
+.chips{display:flex;flex-wrap:wrap;gap:clamp(6px,1.5vw,10px)}
+.chips button{
+  min-height:40px;padding:0 clamp(14px,3.5vw,22px);
+  font-size:clamp(.88rem,2.6vw,1rem);
+  background:transparent;border:1px solid var(--borda);border-radius:999px;
+  cursor:pointer;transition:border-color .2s,color .2s;
+}
+.chips button:hover{border-color:var(--ouro-claro);color:var(--ouro-claro)}
+.chips button[aria-pressed=true]{background:var(--ouro);border-color:var(--ouro);color:var(--fundo);font-weight:600}
+
+.busca{display:flex;flex-wrap:wrap;gap:10px}
+.filtros .busca input,
+.filtros .busca select{min-height:44px;border-radius:999px}
+.filtros .busca input{
+  flex:1 1 260px;min-width:0;padding:0 16px 0 44px;
+  background:var(--campo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a24b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 16px center/18px;
+}
+.filtros .busca select{
+  flex:0 1 200px;width:auto;padding:0 40px 0 18px;cursor:pointer;appearance:none;
+  background:var(--campo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a24b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/16px;
+}
+
+/* 7.2 Grade de produtos */
+.grade{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;
+  max-width:1200px;margin:0 auto;padding:0 5vw 72px;
+}
 .grade .vazio{grid-column:1/-1}
-.ver{margin-top:10px;background:none;border:1px solid var(--tinta);padding:9px;cursor:pointer;border-radius:2px}
+
+/* 7.3 Card do perfume */
+.card{
+  display:flex;flex-direction:column;
+  background:var(--superficie);border:1px solid var(--linha);
+  transition:border-color .2s,transform .2s;
+}
+.card:hover{border-color:var(--ouro);transform:translateY(-3px)}
+.card .foto{display:grid;place-items:center;height:210px;padding:22px 0 10px}
+.card .foto svg{height:100%}
+.card .info{display:flex;flex-direction:column;gap:4px;flex:1;padding:16px 18px 18px}
+.card h3{font:700 1.25rem var(--serif)}
+.fam{color:var(--ouro);font-weight:500;font-size:.9rem;letter-spacing:.03em}
+.notas{flex:1;color:var(--suave);font-size:.92rem}
+.preco{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+.preco strong{font-size:1.25rem;color:var(--ouro-claro)}
+.preco span{color:var(--suave);font-size:.9rem}
+
+/* 7.4 Botões do card */
+.ver{
+  margin-top:10px;padding:9px;cursor:pointer;border-radius:2px;
+  background:none;border:1px solid var(--borda);
+}
+.ver:hover{border-color:var(--ouro-claro);color:var(--ouro-claro)}
+.add{
+  margin-top:10px;padding:11px;cursor:pointer;border:0;border-radius:2px;
+  background:var(--ouro);color:var(--fundo);font-weight:600;
+}
+.add:hover{background:var(--ouro-claro)}
 .ver+.add{margin-top:6px}
-.info{max-width:1200px;margin:0 auto;padding:0 5vw 56px}
-.info h2{font:500 2rem var(--serif);margin-bottom:18px}
+
+
+/* 8. SEÇÕES INFORMATIVAS (PASSOS E DÚVIDAS) ------------------------------- */
+.secao{max-width:1200px;margin:0 auto;padding:0 5vw 56px}
+.secao h2{font:500 2rem var(--serif);margin-bottom:18px;color:var(--ouro-claro)}
+
 .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.passo{background:var(--papel);border:1px solid var(--linha);padding:20px}
-.passo b{font:700 2rem var(--serif);color:var(--rosa)}
+.passo{background:var(--superficie);border:1px solid var(--linha);padding:20px}
+.passo b{font:700 2rem var(--serif);color:var(--ouro)}
 .passo h3{font:700 1.15rem var(--serif);margin:4px 0}
 .passo p,details p{color:var(--suave)}
-details{background:var(--papel);border:1px solid var(--linha);padding:14px 18px;margin-bottom:8px}
-summary{cursor:pointer;font-weight:600}
+
+details{background:var(--superficie);border:1px solid var(--linha);padding:14px 18px;margin-bottom:8px}
+details[open]{border-color:var(--borda)}
 details p{margin-top:8px}
-dialog{position:fixed;border:0;padding:0;width:min(720px,94vw);max-height:92vh;overflow:auto;background:var(--papel);color:var(--tinta)}
-dialog::backdrop{background:rgba(31,38,35,.55)}
+
+
+/* 9. RODAPÉ --------------------------------------------------------------- */
+.rodape{
+  text-align:center;padding:32px 5vw 84px;
+  border-top:1px solid var(--linha);color:var(--suave);font-size:.92rem;
+}
+
+
+/* 10. DETALHE DO PERFUME (JANELA) ---------------------------------------- */
+dialog{
+  position:fixed;width:min(720px,94vw);max-height:92vh;overflow:auto;padding:0;
+  background:var(--superficie);color:var(--texto);border:1px solid var(--borda);
+}
+dialog::backdrop{background:rgba(3,8,20,.72)}
 .dfechar{position:absolute;top:8px;right:14px;z-index:2}
 .dcorpo{display:grid;grid-template-columns:1fr 1.2fr}
-.dfoto{display:grid;place-items:center;padding:28px;min-height:230px}
+.dfoto{display:grid;place-items:center;min-height:230px;padding:28px}
 .dfoto svg{height:210px}
-.dinfo{padding:28px 24px;display:flex;flex-direction:column;gap:6px}
+.dinfo{display:flex;flex-direction:column;gap:6px;padding:28px 24px}
 .dinfo h3{font:700 1.6rem var(--serif)}
 .dinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}
-.dinfo dt{font-weight:600;color:var(--rosa)}
+.dinfo dt{font-weight:600;color:var(--ouro)}
 .dinfo dd{margin:0}
-.zapflut{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;background:#1f8f4e;color:#fff;text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.rodape{padding-bottom:84px}
-@media(max-width:600px){.dcorpo{grid-template-columns:1fr}.busca{flex-direction:column}}
+
+
+/* 11. CARRINHO (GAVETA) --------------------------------------------------- */
+
+/* 11.1 Fundo escuro e gaveta */
+.veu{
+  position:fixed;inset:0;z-index:30;
+  background:rgba(3,8,20,.72);
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.veu.on{opacity:1;pointer-events:auto}
+aside{
+  position:fixed;top:0;right:0;bottom:0;z-index:40;
+  width:min(440px,100%);display:flex;flex-direction:column;
+  background:var(--superficie);border-left:1px solid var(--borda);
+  transform:translateX(100%);transition:transform .3s;
+}
+aside.on{transform:none}
+
+/* 11.2 Partes da gaveta */
+.topo{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--linha)}
+.topo h2{font:700 1.4rem var(--serif);color:var(--ouro-claro)}
+.corpo{flex:1;overflow-y:auto;padding:18px 22px}
+
+/* 11.3 Itens do carrinho */
+.item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha)}
+.item small{display:block;color:var(--suave)}
+.qtd{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qtd button{width:28px;height:28px;border:1px solid var(--borda);background:none;border-radius:50%;cursor:pointer}
+.qtd button:hover{border-color:var(--ouro-claro);color:var(--ouro-claro)}
+
+/* 11.4 Totais */
+.total{padding:16px 22px;border-top:1px solid var(--linha);background:var(--campo)}
+.linha{display:flex;justify-content:space-between;margin-bottom:4px}
+.linha.t{margin:8px 0 12px;font-size:1.3rem;font-weight:600;color:var(--ouro-claro)}
+.msg{min-height:1.3em;margin-bottom:6px;color:var(--ouro-claro);font-size:.9rem}
+
+
+/* 12. FORMULÁRIO DO PEDIDO ------------------------------------------------ */
+
+/* 12.1 Blocos e rótulos */
+.bloco{margin-top:20px}
+.bloco>label,.bloco legend{display:block;margin-bottom:6px;font-weight:600}
+.espaco{margin-top:12px}
+
+/* 12.2 Campos de texto */
+input[type=text],input[type=search],select,textarea{
+  width:100%;padding:10px;border-radius:2px;
+  background:var(--campo);color:var(--texto);border:1px solid var(--borda);
+}
+input::placeholder,textarea::placeholder{color:var(--suave)}
+textarea{resize:vertical;min-height:64px}
+
+/* 12.3 Escolhas (retirada/entrega, pagamento, troco) */
+.opcoes{display:flex;gap:10px}
+.opcoes.duas{display:grid;grid-template-columns:1fr 1fr}
+.opcoes label{flex:1;padding:10px;text-align:center;cursor:pointer;border:1px solid var(--borda)}
+.opcoes input{position:absolute;opacity:0}
+.opcoes label:has(input:checked){background:var(--ouro);border-color:var(--ouro);color:var(--fundo);font-weight:600}
+.opcoes label:has(input:focus-visible){outline:3px solid var(--ouro-claro);outline-offset:2px}
+
+/* 12.4 Mensagens do CEP e do troco */
+.msgcep{min-height:1.3em;margin:6px 0 12px;color:var(--suave);font-size:.9rem}
+
+/* 12.5 Botão de envio */
+.zap{
+  width:100%;padding:14px;border:0;border-radius:2px;cursor:pointer;
+  background:var(--zap);color:#fff;font-weight:600;
+}
+.zap:disabled{background:#3a4660;color:#9aa6bf;cursor:not-allowed}
+
+
+/* 13. BOTÃO FLUTUANTE DO WHATSAPP ----------------------------------------- */
+.zapflut{
+  position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;
+  background:var(--zap);color:#fff;text-decoration:none;font-weight:600;
+  border-radius:999px;padding:12px 20px;box-shadow:0 6px 18px rgba(0,0,0,.45);
+}
+
+
+/* 14. RESPONSIVO E ACESSIBILIDADE ----------------------------------------- */
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .hero-arte{max-width:300px;margin:auto}
+}
+@media(max-width:600px){
+  .dcorpo{grid-template-columns:1fr}
+  .chips button{flex:1 1 auto}                 /* chips ocupam a linha toda, sem sobras */
+  .filtros .busca input,
+  .filtros .busca select{flex:1 1 100%}        /* busca e ordenação em largura total */
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
