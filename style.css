@@ -273,7 +273,7 @@ textarea{resize:vertical;min-height:64px}
 /* 12.3 Escolhas (retirada/entrega, pagamento, troco) */
 .opcoes{display:flex;gap:10px}
 .opcoes.duas{display:grid;grid-template-columns:1fr 1fr}
-.opcoes label{flex:1;padding:10px;text-align:center;cursor:pointer;border:1px solid var(--borda)}
+.opcoes label{position:relative;flex:1;padding:10px;text-align:center;cursor:pointer;border:1px solid var(--borda)}
 .opcoes input{position:absolute;opacity:0}
 .opcoes label:has(input:checked){background:var(--ouro);border-color:var(--ouro);color:var(--fundo);font-weight:600}
 .opcoes label:has(input:focus-visible){outline:3px solid var(--ouro-claro);outline-offset:2px}
