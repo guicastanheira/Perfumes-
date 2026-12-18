@@ -35,7 +35,8 @@ const PERFUMES = [
   {id:4,nome:"Floresta Úmida",fam:"Amadeirado",notas:"Patchouli, musgo, sândalo",ml:50,preco:219.9,cor:"#4f7a5a",desc:"Fresco e terroso, lembra uma caminhada na mata depois da chuva.",topo:"Folhas verdes, lima",coracao:"Patchouli, musgo",fundo:"Sândalo, terra úmida"},
   {id:5,nome:"Limão Siciliano",fam:"Cítrico",notas:"Limão, bergamota, gengibre",ml:100,preco:174.9,cor:"#d9c243",desc:"Cítrico vibrante e leve, ótimo para o calor e para o trabalho.",topo:"Limão siciliano, bergamota",coracao:"Gengibre, erva-doce",fundo:"Cedro branco, almíscar"},
   {id:6,nome:"Brisa do Mar",fam:"Cítrico",notas:"Toranja, sal marinho, alecrim",ml:100,preco:199.9,cor:"#5fa6c4",desc:"Aquático e salgado, com frescor de manhã na praia.",topo:"Toranja, sal marinho",coracao:"Alecrim, sálvia",fundo:"Madeira flutuante, âmbar"},
-  {id:7,nome:"Âmbar Real",fam:"Oriental",notas:"Âmbar, incenso, especiarias",ml:50,preco:349.9,cor:"#b5651d",desc:"Oriental quente e intenso, com especiarias e incenso.",topo:"Canela, cardamomo",coracao:"Incenso, âmbar",fundo:"Resina, baunilha"}
+  {id:7,nome:"Âmbar Real",fam:"Oriental",notas:"Âmbar, incenso, especiarias",ml:50,preco:349.9,cor:"#b5651d",desc:"Oriental quente e intenso, com especiarias e incenso.",topo:"Canela, cardamomo",coracao:"Incenso, âmbar",fundo:"Resina, baunilha"},
+  {id:8,nome:"Noite de Oud",fam:"Oriental",notas:"Oud, rosa turca, açafrão",ml:50,preco:429.9,cor:"#5b2a4e",desc:"Sofisticado e profundo, com oud e rosa sobre um fundo adocicado.",topo:"Açafrão, cardamomo",coracao:"Oud, rosa turca",fundo:"Patchouli, âmbar"}
 ];
 
 
